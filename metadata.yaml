@@ -1,9 +1,11 @@
 name: astrbot_plugin_spotify
 display_name: Spotify 智能点歌控制
-version: 1.5.0
+short_desc: 自然语言控制 Spotify 点歌、排队、切歌、搜曲、收藏与查看封面。
+version: 1.5.1
 author: maolbsMd
-desc: 让 Bot 拥有 Spotify 的完整控制权！支持自然语言点歌、排队、切歌、暂停，以及将好听的音乐一键加入收藏夹。
+desc: 让 Bot 拥有 Spotify 的完整控制权！支持自然语言点歌、排队、切歌、暂停、多设备切换、最近播放、封面发送，以及将好听的音乐一键加入收藏夹或把队列存为歌单。
 repo: https://github.com/maolbsMd/astrbot_plugin_spotify
+icon: logo.png
 tags:
   - 音乐
   - 娱乐
@@ -12,7 +14,6 @@ tags:
 support_platforms:
   - aiocqhttp
   - qq_official
-  - qq_official_webhook
   - telegram
   - wecom
   - discord
@@ -22,5 +23,4 @@ support_platforms:
   - kook
   - vocechat
   - weixin_official_account
-  - weixin_oc
 astrbot_version: ">=4.25"

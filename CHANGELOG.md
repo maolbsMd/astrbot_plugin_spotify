@@ -1,3 +1,20 @@
+# v1.5.1: 线上 Bug 修复、多平台权限收紧与测试/CI 基建
+
+### Bug 修复
+* **修复封面发送报错**：`search_spotify_library(search_type="cover")` 改为 `await event.send(event.image_result(url))`（不再误传 `.chain` 列表），并支持播客单集封面（`additional_types="track,episode"`）。
+* **补齐 `user-top-read` 授权范围**：修复 v1.5.0 新增的 `my_top_tracks` / `my_top_artists` 因缺少 `user-top-read` scope 必然返回 403 的问题，并补充 `playlist-read-collaborative`。
+* **修复 `save_queue` 依赖兼容与本地曲目报错**：兼容 `spotipy 2.24/2.25`（缺少 `current_user_playlist_create` 时自动回退 `user_playlist_create`），并过滤 `spotify:local:...` 本地文件 URI。
+* **恢复搜索结果 `None` 项防御与全球回退**：`search_spotify_library` 所有搜索类型均过滤 Spotify 偶发返回的 `None` 项，区域搜索为空时自动回退全球搜索。
+* **修复多设备 `device` 切换失效**：`_ensure_active_device` 核对当前活跃设备是否匹配 `want`，`manage_playback` 与 `quick_order_song` 正确传递 `device_id` 并在切到另一台设备时避免误复用旧设备播放态。
+* **修复缓存与运行边界**：`PrivateCache` 在 POSIX 上使用 `os.open(..., 0o600)` 原子创建避免短暂 `0644` 窗口；`LockedOAuth` 在降级缓存处理器缺少 `refresh_lock` 时回退进程锁；恢复对幂等只读请求（`GET`/`HEAD`/`OPTIONS`）的 2 次退避重试；兼容 LLM 传入整数型 `float`（如 `50.0`）；修复刚开机低 `time.monotonic()` 下的设备缓存误命中；补充 `_ensure_sp()` 初始化锁与 `terminate()` 连接池回收。
+
+### 安全与权限
+* **收紧非 QQ 平台与授权指令权限**：`/spotify登录`、`/spotify授权` 始终仅限管理员（AstrBot 管理员或一级名单）；非 QQ 平台在开启 `enable_account_permission` 时按 AstrBot `is_admin()` 判定一级/二级权限，防止群聊陌生人接管播放与收藏。
+* **`_conf_schema.json` 脱敏**：`client_secret` 增加 `"secret": true`；`config.json` 改为示例模板 `config.example.json` 并加入 `.gitignore`。
+
+### 工程基建
+* 新增 `tests/` 单元测试套件、`ruff.toml` 代码规范配置与 GitHub Actions CI（Python 3.10 & 3.12）；`metadata.yaml` 补齐 `icon: logo.png` 与 `short_desc`。
+
 # v1.5.0: 搜索扩展、收藏增强与封面命令
 
 ### 搜索（search_spotify_library）

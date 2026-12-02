@@ -7,7 +7,8 @@
     "client_secret": {
         "description": "在 Spotify 开发者后台获取的 Client Secret",
         "type": "string",
-        "default": ""
+        "default": "",
+        "secret": true
     },
     "redirect_uri": {
         "description": "回调地址（必须与 Spotify 后台配置保持完全一致）",
@@ -20,7 +21,7 @@
         "default": 10
     },
     "enable_account_permission": {
-        "description": "启用账号权限（仅对 QQ 生效）。关闭后所有平台、所有用户都可以使用。",
+        "description": "启用账号权限控制。关闭后所有平台所有用户可使用点歌工具（授权指令始终仅限管理员）；开启后 QQ 核对名单，非 QQ 平台按 AstrBot 管理员判定一级/二级。",
         "type": "bool",
         "default": true
     },
